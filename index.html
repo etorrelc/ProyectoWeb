@@ -8,12 +8,91 @@
     <link rel="stylesheet" href="bootstrap-5.3.9-dist/css/bootstrap.min.css">
 </head>
 <body class="bg-body-tertiary">
+    <header id="inicio" class="border-bottom border-info">
+        <nav class="navbar navbar-expand-lg bg-dark py-3" data-bs-theme="dark"
+             aria-label="Navegación principal">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center gap-2 fw-semibold" href="#inicio">
+                    <img src="tv_icon.jpg" width="36" height="36" class="rounded object-fit-cover" alt="">
+                    Televisores
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#menu-principal" aria-controls="menu-principal"
+                        aria-expanded="false" aria-label="Mostrar u ocultar el menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menu-principal">
+                    <ul class="navbar-nav mx-auto gap-lg-3">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#inicio">Inicio</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <button type="button" class="nav-link dropdown-toggle"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                Televisores
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#tv-oled">OLED</a></li>
+                                <li><a class="dropdown-item" href="#tv-qled">QLED</a></li>
+                                <li><a class="dropdown-item" href="#tv-u8000f">Crystal UHD</a></li>
+                                <li><a class="dropdown-item" href="#tv-micro-rgb">Micro RGB</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
     <main class="container my-4">
         <h1 class="text-center mb-4" id="productos-destacados">Productos Destacados</h1>
 
-        <section class="row g-3" aria-labelledby="productos-destacados">
+        <form id="filtros" class="card card-body mb-3" aria-label="Buscar y filtrar televisores">
+            <div class="row g-3 align-items-end">
+                <div class="col-12 col-lg-6">
+                    <label class="form-label" for="buscar">Buscar televisor</label>
+                    <input id="buscar" type="search" class="form-control" placeholder="Modelo, código o tecnología">
+                </div>
+                <div class="col-12 col-sm-4 col-lg-2">
+                    <label class="form-label" for="tecnologia">Tecnología</label>
+                    <select id="tecnologia" class="form-select">
+                        <option value="">Todas</option>
+                        <option value="OLED">OLED</option>
+                        <option value="QLED">QLED</option>
+                        <option value="Micro RGB">Micro RGB</option>
+                        <option value="Crystal UHD">Crystal UHD</option>
+                    </select>
+                </div>
+                <div class="col-12 col-sm-4 col-lg-2">
+                    <label class="form-label" for="pulgadas">Pantalla</label>
+                    <select id="pulgadas" class="form-select">
+                        <option value="">Todos los tamaños</option>
+                        <option value="55">55 pulgadas</option>
+                        <option value="75">75 pulgadas</option>
+                    </select>
+                </div>
+                <div class="col-12 col-sm-4 col-lg-2">
+                    <label class="form-label" for="orden">Ordenar por</label>
+                    <select id="orden" class="form-select">
+                        <option value="">Destacados</option>
+                        <option value="nombre">Nombre (A–Z)</option>
+                        <option value="menor">Menor tamaño</option>
+                        <option value="mayor">Mayor tamaño</option>
+                    </select>
+                </div>
+            </div>
+            <div class="d-flex align-items-center flex-wrap gap-3 mt-3">
+                <label><input id="solo-favoritos" type="checkbox" class="form-check-input me-1"> Solo favoritos</label>
+                <button type="button" id="limpiar" class="btn btn-sm btn-outline-secondary">Limpiar filtros</button>
+            </div>
+        </form>
+        <p id="resultado" role="status"></p>
+        <p id="aviso-guardado" role="status"></p>
+        <section id="productos" class="row g-3" aria-labelledby="productos-destacados">
             <div class="col-12 col-md-6 col-lg-4">
-                <article class="card h-100">
+                <article class="card h-100" id="tv-oled" tabindex="-1">
                     <div class="ratio ratio-4x3">
                         <img src="images/55_oled_s85h_samsung_vision_ai_smart_tv(2026).jpg"
                              class="card-img-top object-fit-contain p-3" alt="Televisor Samsung S85H">
@@ -25,12 +104,14 @@
                         <button type="button" class="btn btn-outline-primary"
                                 data-bs-toggle="modal" data-bs-target="#detalle-s85h"
                                 aria-label="Ver detalles de Samsung S85H">Ver detalles</button>
+                        <button type="button" class="guardar btn btn-outline-secondary" aria-pressed="false">☆ Favorito</button>
+                        <label class="d-block mt-3"><input class="comparar form-check-input me-1" type="checkbox"> Comparar</label>
                     </div>
                 </article>
             </div>
 
             <div class="col-12 col-md-6 col-lg-4">
-                <article class="card h-100">
+                <article class="card h-100" id="tv-micro-rgb" tabindex="-1">
                     <div class="ratio ratio-4x3">
                         <img src="images/pe-microrgb-r95h-mrn75r95hagxpe-552823440.jpg"
                              class="card-img-top object-fit-contain p-3" alt="Televisor Samsung R95H">
@@ -42,12 +123,14 @@
                         <button type="button" class="btn btn-outline-primary"
                                 data-bs-toggle="modal" data-bs-target="#detalle-r95h"
                                 aria-label="Ver detalles de Samsung R95H">Ver detalles</button>
+                        <button type="button" class="guardar btn btn-outline-secondary" aria-pressed="false">☆ Favorito</button>
+                        <label class="d-block mt-3"><input class="comparar form-check-input me-1" type="checkbox"> Comparar</label>
                     </div>
                 </article>
             </div>
 
             <div class="col-12 col-md-6 col-lg-4">
-                <article class="card h-100">
+                <article class="card h-100" id="tv-qled" tabindex="-1">
                     <div class="ratio ratio-4x3">
                         <img src="images/pe-qled-qn70h-qn75qn70hagxpe-552753593.jpg"
                              class="card-img-top object-fit-contain p-3" alt="Televisor Samsung QN70H">
@@ -59,9 +142,58 @@
                         <button type="button" class="btn btn-outline-primary"
                                 data-bs-toggle="modal" data-bs-target="#detalle-qn70h"
                                 aria-label="Ver detalles de Samsung QN70H">Ver detalles</button>
+                        <button type="button" class="guardar btn btn-outline-secondary" aria-pressed="false">☆ Favorito</button>
+                        <label class="d-block mt-3"><input class="comparar form-check-input me-1" type="checkbox"> Comparar</label>
                     </div>
                 </article>
             </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="card h-100" id="tv-s90f" tabindex="-1">
+                    <div class="ratio ratio-4x3">
+                        <img src="images/samsung-s90f.jpg"
+                             class="card-img-top object-fit-contain p-3" alt="Televisor Samsung S90F">
+                    </div>
+                    <div class="card-body">
+                        <span class="badge text-bg-dark mb-2">OLED</span>
+                        <h2 class="card-title h5">Samsung S90F</h2>
+                        <p class="card-text">55 pulgadas</p>
+                        <button type="button" class="btn btn-outline-primary"
+                                data-bs-toggle="modal" data-bs-target="#detalle-s90f"
+                                aria-label="Ver detalles de Samsung S90F">Ver detalles</button>
+                        <button type="button" class="guardar btn btn-outline-secondary" aria-pressed="false">☆ Favorito</button>
+                        <label class="d-block mt-3"><input class="comparar form-check-input me-1" type="checkbox"> Comparar</label>
+                    </div>
+                </article>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="card h-100" id="tv-u8000f" tabindex="-1">
+                    <div class="ratio ratio-4x3">
+                        <img src="images/samsung-u8000f.jpg"
+                             class="card-img-top object-fit-contain p-3" alt="Televisor Samsung U8000F">
+                    </div>
+                    <div class="card-body">
+                        <span class="badge text-bg-dark mb-2">Crystal UHD</span>
+                        <h2 class="card-title h5">Samsung U8000F</h2>
+                        <p class="card-text">55 pulgadas</p>
+                        <button type="button" class="btn btn-outline-primary"
+                                data-bs-toggle="modal" data-bs-target="#detalle-u8000f"
+                                aria-label="Ver detalles de Samsung U8000F">Ver detalles</button>
+                        <button type="button" class="guardar btn btn-outline-secondary" aria-pressed="false">☆ Favorito</button>
+                        <label class="d-block mt-3"><input class="comparar form-check-input me-1" type="checkbox"> Comparar</label>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section id="comparacion" class="card card-body mt-4" hidden aria-labelledby="titulo-comparacion">
+            <h2 id="titulo-comparacion" class="h4">Comparación de televisores</h2>
+            <p id="aviso-comparacion" role="status"></p>
+            <div class="table-responsive">
+                <table class="table table-striped" aria-label="Modelos seleccionados">
+                    <thead><tr><th scope="col">Televisor</th><th scope="col">Tecnología</th><th scope="col">Pantalla</th><th scope="col">Código</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <button id="vaciar" class="btn btn-outline-secondary align-self-start" type="button">Vaciar comparación</button>
         </section>
     </main>
 
@@ -131,6 +263,51 @@
         </div>
     </div>
 
+    <div class="modal fade" id="detalle-s90f" tabindex="-1"
+         aria-labelledby="titulo-s90f" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="titulo-s90f">Samsung S90F</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <dl class="mb-0">
+                        <dt>Modelo</dt>
+                        <dd>QN55S90FAGXPE</dd>
+                        <dt>Tecnología de pantalla</dt>
+                        <dd>OLED</dd>
+                        <dt>Tamaño</dt>
+                        <dd class="mb-0">55 pulgadas</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="detalle-u8000f" tabindex="-1"
+         aria-labelledby="titulo-u8000f" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="titulo-u8000f">Samsung U8000F</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <dl class="mb-0">
+                        <dt>Modelo</dt>
+                        <dd>UN55U8000FGXPE</dd>
+                        <dt>Tecnología de pantalla</dt>
+                        <dd>Crystal UHD</dd>
+                        <dt>Tamaño</dt>
+                        <dd class="mb-0">55 pulgadas</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="bootstrap-5.3.9-dist/js/bootstrap.bundle.min.js"></script>
+    <script src="catalogo.js"></script>
 </body>
 </html>
