@@ -10,6 +10,6 @@ Buenas tardes profesor, adjunto la actividad correspondiente a la semana 4 de Pr
 
 ## Cómo abrirlo
 
-Descarga o clona el repositorio y abra `index.html` en su navegador.
+Descargue o clone el repositorio y abra `index.html` en su navegador.
 
 [Documentación del proyecto en Word](Documentacion_ProyectoWeb.docx)
