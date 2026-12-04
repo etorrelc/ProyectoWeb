@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mi página web de televisores</title>
+    <link rel="icon" type="image/jpeg" href="tv_icon.jpg">
+    <link rel="stylesheet" href="bootstrap-5.3.9-dist/css/bootstrap.min.css">
+</head>
+<body class="bg-body-tertiary">
+    <main class="container my-4">
+        <h1 class="text-center mb-4" id="productos-destacados">Productos Destacados</h1>
+
+        <section class="row g-3" aria-labelledby="productos-destacados">
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="card h-100">
+                    <div class="ratio ratio-4x3">
+                        <img src="images/55_oled_s85h_samsung_vision_ai_smart_tv(2026).jpg"
+                             class="card-img-top object-fit-contain p-3" alt="Televisor Samsung S85H">
+                    </div>
+                    <div class="card-body">
+                        <span class="badge text-bg-dark mb-2">OLED</span>
+                        <h2 class="card-title h5">Samsung S85H</h2>
+                        <p class="card-text">55 pulgadas</p>
+                        <button type="button" class="btn btn-outline-primary"
+                                data-bs-toggle="modal" data-bs-target="#detalle-s85h"
+                                aria-label="Ver detalles de Samsung S85H">Ver detalles</button>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="card h-100">
+                    <div class="ratio ratio-4x3">
+                        <img src="images/pe-microrgb-r95h-mrn75r95hagxpe-552823440.jpg"
+                             class="card-img-top object-fit-contain p-3" alt="Televisor Samsung R95H">
+                    </div>
+                    <div class="card-body">
+                        <span class="badge text-bg-dark mb-2">Micro RGB</span>
+                        <h2 class="card-title h5">Samsung R95H</h2>
+                        <p class="card-text">75 pulgadas</p>
+                        <button type="button" class="btn btn-outline-primary"
+                                data-bs-toggle="modal" data-bs-target="#detalle-r95h"
+                                aria-label="Ver detalles de Samsung R95H">Ver detalles</button>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="card h-100">
+                    <div class="ratio ratio-4x3">
+                        <img src="images/pe-qled-qn70h-qn75qn70hagxpe-552753593.jpg"
+                             class="card-img-top object-fit-contain p-3" alt="Televisor Samsung QN70H">
+                    </div>
+                    <div class="card-body">
+                        <span class="badge text-bg-dark mb-2">QLED</span>
+                        <h2 class="card-title h5">Samsung QN70H</h2>
+                        <p class="card-text">75 pulgadas</p>
+                        <button type="button" class="btn btn-outline-primary"
+                                data-bs-toggle="modal" data-bs-target="#detalle-qn70h"
+                                aria-label="Ver detalles de Samsung QN70H">Ver detalles</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal fade" id="detalle-s85h" tabindex="-1"
+         aria-labelledby="titulo-s85h" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="titulo-s85h">Samsung S85H</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <dl class="mb-0">
+                        <dt>Modelo</dt>
+                        <dd>S85H</dd>
+                        <dt>Tecnología de pantalla</dt>
+                        <dd>OLED</dd>
+                        <dt>Tamaño</dt>
+                        <dd class="mb-0">55 pulgadas</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="detalle-r95h" tabindex="-1"
+         aria-labelledby="titulo-r95h" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="titulo-r95h">Samsung R95H</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <dl class="mb-0">
+                        <dt>Modelo</dt>
+                        <dd>MRN75R95HAGXPE</dd>
+                        <dt>Tecnología de pantalla</dt>
+                        <dd>Micro RGB</dd>
+                        <dt>Tamaño</dt>
+                        <dd class="mb-0">75 pulgadas</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="detalle-qn70h" tabindex="-1"
+         aria-labelledby="titulo-qn70h" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="titulo-qn70h">Samsung QN70H</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <dl class="mb-0">
+                        <dt>Modelo</dt>
+                        <dd>QN75QN70HAGXPE</dd>
+                        <dt>Tecnología de pantalla</dt>
+                        <dd>QLED</dd>
+                        <dt>Tamaño</dt>
+                        <dd class="mb-0">75 pulgadas</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="bootstrap-5.3.9-dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
